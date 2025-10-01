@@ -28,6 +28,7 @@ defmodule ExSqlean do
       {:windows, "win32"} -> "windows-win32"
       {:windows, _} -> "windows-amd64"
       {:linux, _} -> "linux-amd64"
+      {:sunos, "i86pc"} -> "sunos-amd64"
     end
   end
 end

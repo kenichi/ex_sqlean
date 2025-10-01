@@ -26,7 +26,7 @@ defmodule ExSqlean.CpuInfo do
     :erlang.system_info(:system_architecture) |> List.to_string() |> String.split("-") |> hd
   end
 
-  defp cpu_type_sub(os_type) when os_type in [:freebsd, :macos] do
+  defp cpu_type_sub(os_type) when os_type in [:freebsd, :macos, :sunos] do
     confirm_executable("uname")
 
     case System.cmd("uname", ["-m"]) do
@@ -46,6 +46,7 @@ defmodule ExSqlean.CpuInfo do
       {:unix, :linux} -> :linux
       {:unix, :darwin} -> :macos
       {:unix, :freebsd} -> :freebsd
+      {:unix, :sunos} -> :sunos
       {:win32, _} -> :windows
       _ -> :unknown
     end
